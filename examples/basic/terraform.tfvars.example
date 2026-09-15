@@ -1,0 +1,5 @@
+region            = "ap-guangzhou"
+availability_zone = "ap-guangzhou-3"
+admin_cidr        = "x.x.x.x/32"
+db_password       = "ChangeMe-Basic1!"
+redis_password    = "ChangeMe-Basic1!"

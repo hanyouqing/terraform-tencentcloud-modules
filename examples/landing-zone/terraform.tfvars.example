@@ -1,0 +1,12 @@
+region             = "ap-guangzhou"
+availability_zones = ["ap-guangzhou-3", "ap-guangzhou-4"]
+app_id             = "1250000000"
+admin_cidr         = "x.x.x.x/32"
+key_ids            = ["skey-xxxxxxxx"]
+
+# Multi-account organization (management account credentials)
+enable_organization = false
+# root_node_id         = 2000000
+# management_uin       = "100000000001"
+
+enable_account_baseline = true

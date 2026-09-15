@@ -1,0 +1,11 @@
+region             = "ap-guangzhou"
+availability_zones = ["ap-guangzhou-3", "ap-guangzhou-4"]
+ckafka_zone_id     = 100003
+ckafka_zone_ids    = [100003, 100004]
+app_id             = "1250000000"
+admin_cidr         = "x.x.x.x/32"
+db_password        = "ChangeMe-Prod1!"
+pg_password        = "ChangeMe-Prod1!"
+redis_password     = "ChangeMe-Prod1!"
+es_password        = "ChangeMe-Prod1!"
+key_ids            = []
