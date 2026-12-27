@@ -29,3 +29,12 @@ output "role_assignment_ids" {
   description = "Map of role assignment IDs"
   value       = { for k, v in tencentcloud_identity_center_role_assignment.this : k => v.id }
 }
+
+output "module_context" {
+  description = "Caller context (CIC resources do not support resource tags)"
+  value = {
+    project     = var.project
+    environment = var.environment
+    tags        = var.tags
+  }
+}

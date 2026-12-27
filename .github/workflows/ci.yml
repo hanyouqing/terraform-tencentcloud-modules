@@ -19,12 +19,45 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Validate modules
+        env:
+          TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugin-cache
+          TF_IN_AUTOMATION: "true"
         run: |
           set -euo pipefail
-          mkdir -p "$HOME/.terraform.d/plugin-cache"
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
           for dir in */; do
             dir="${dir%/}"
             [ -f "$dir/main.tf" ] || continue
             echo "==> $dir"
-            (cd "$dir" && terraform init -backend=false -input=false && terraform validate)
+            (
+              cd "$dir"
+              terraform init -backend=false -input=false
+              terraform validate
+            )
           done
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install terraform-docs
+        run: |
+          curl -sSLo terraform-docs.tar.gz \
+            "https://github.com/terraform-docs/terraform-docs/releases/download/v0.24.0/terraform-docs-v0.24.0-linux-amd64.tar.gz"
+          tar -xzf terraform-docs.tar.gz terraform-docs
+          sudo mv terraform-docs /usr/local/bin/
+
+      - name: Check terraform-docs drift
+        run: |
+          set -euo pipefail
+          for dir in */; do
+            dir="${dir%/}"
+            [ -f "$dir/main.tf" ] || continue
+            [ -f "$dir/README.md" ] || continue
+            terraform-docs --config .terraform-docs.yml "$dir"
+          done
+          if ! git diff --exit-code -- '*/README.md'; then
+            echo "::error::Module README terraform-docs sections are out of date. Run: make docs"
+            exit 1
+          fi

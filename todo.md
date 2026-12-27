@@ -4,5 +4,5 @@
 - [ ] Add CODING / TI-ONE OpenAPI wrappers when TF resources mature
 - [ ] Optional: CDW Doris / TDMQ / EventBridge modules
 - [ ] Optional: Identity Center SCIM credential automation
-- [ ] Wire physical DC circuit inventory docs (order flow) into `dc/README.md`
-- [ ] Publish terraform-docs into each module README via CI
+- [x] Wire physical DC circuit inventory docs (order flow) into `dc/README.md`
+- [x] Publish terraform-docs into each module README via CI
